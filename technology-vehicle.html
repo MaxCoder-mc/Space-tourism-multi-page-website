@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+
+    <link
+      rel="preload"
+      href="./assets/technology/background-technology-tablet.jpg"
+      as="image"
+      media="(min-width: 48rem)"
+    />
+    <link
+      rel="preload"
+      href="./assets/technology/background-technology-desktop.jpg"
+      as="image"
+      media="(min-width: 75rem)"
+    />
+    <title>Frontend Mentor | Space tourism website</title>
+    <link rel="stylesheet" href="./output.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body
+    data-page="tech"
+    class="bg-[url('./assets/technology/background-technology-mobile.jpg')] md:bg-[url('./assets/technology/background-technology-tablet.jpg')] xl:bg-[url('./assets/technology/background-technology-desktop.jpg')]"
+  >
+    <header id="header" class="p-6 md:p-0">
+      <nav
+        aria-label="Main navigation"
+        class="flex items-center justify-between xl:mt-10"
+      >
+        <div class="logo flex-1 md:ps-10 xl:ps-16 flex items-center gap-16">
+          <a href="./index.html"
+            ><img src="./assets/shared/logo.svg" alt="space tourism logo"
+          /></a>
+          <div class="w-full h-[1px] bg-white/25 -me-16 hidden xl:block"></div>
+        </div>
+
+        <button
+          id="menu-btn"
+          class="absolute z-50 right-6 md:hidden"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+          type="button"
+        >
+          <img
+            id="hamburger"
+            src="./assets/shared/icon-hamburger.svg"
+            alt="open menu"
+          />
+        </button>
+
+        <div
+          id="nav-menu"
+          class="flex-1 absolute right-0 top-0 pt-[133px] w-[254px] min-h-dvh md:static md:w-fit md:min-h-min md:pt-0 ps-8 md:px-[clamp(2.5rem,-0.1667rem+5.5556vw,4rem)] bg-blue-900/15 backdrop-blur-[80px] md:bg-white/5 transform translate-x-full transition-transform duration-300 ease-in-out md:translate-x-0"
+        >
+          <ul
+            class="flex flex-col gap-8 md:flex-row md:items-center md:justify-end md:gap-12"
+          >
+            <li>
+              <a href="./index.html" class="nav-link"><span>00</span>Home</a>
+            </li>
+            <li>
+              <a href="./destination-moon.html" class="nav-link"
+                ><span>01</span>Destination</a
+              >
+            </li>
+            <li>
+              <a href="./crew-commander.html" class="nav-link"
+                ><span>02</span>Crew</a
+              >
+            </li>
+            <li>
+              <a
+                href="./technology-vehicle.html"
+                class="nav-link"
+                aria-current="page"
+                ><span>03</span>Technology</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main
+      class="pt-6 pb-12 md:py-10 xl:py-12 h-[calc(100dvh-96px)] xl:h-[calc(100dvh-106px)]"
+    >
+      <article
+        class="flex flex-col items-center gap-6 xl:items-start xl:justify-between xl:h-full"
+      >
+        <!-- TITLE -->
+        <h1
+          class="text-preset-6 md:text-preset-5 text-white flex gap-6 uppercase"
+        >
+          <span
+            class="text-white/25 font-barlow-condensed font-bold text-[clamp(1rem,0.7615rem+1.0178vw,1.25rem)] md:text-[clamp(1.25rem,0.3611rem+1.8519vw,1.75rem)]"
+            >03</span
+          >Space launch 101
+        </h1>
+
+        <!-- CONTENT -->
+        <div
+          class="flex flex-col items-center xl:flex-1 xl:flex-row-reverse gap-8"
+        >
+          <!-- PICTURE -->
+          <picture class="fade show shrink-0 pt-16 xl:pt-0 w-full xl:w-auto">
+            <source
+              data-tech-img-portrait
+              media="(min-width: 75rem)"
+              srcset=""
+              type="image/jpg"
+            />
+            <img
+              data-tech-img-landscape
+              class="w-full object-cover"
+              src=""
+              alt=""
+            />
+          </picture>
+
+          <!-- PAGINATION AND EXPLANATION -->
+          <div
+            class="fade show px-6 md:px-10 flex flex-col items-center gap-10 xl:flex-row xl:gap-16 xl:items-start xl:basis-1/2"
+          >
+            <!-- Pagination -->
+            <div
+              class="flex items-center justify-center gap-4 xl:flex-col xl:gap-8"
+              role="tablist"
+            >
+              <button
+                data-tech-btn
+                class="tech-btn size-[clamp(2.5rem,1.5458rem+4.0712vw,3.5rem)] md:size-[clamp(3.5rem,0.8333rem+5.5556vw,5rem)]"
+                role="tab"
+              >
+                1
+              </button>
+              <button
+                data-tech-btn
+                class="tech-btn size-[clamp(2.5rem,1.5458rem+4.0712vw,3.5rem)] md:size-[clamp(3.5rem,0.8333rem+5.5556vw,5rem)]"
+                role="tab"
+              >
+                2
+              </button>
+              <button
+                data-tech-btn
+                class="tech-btn size-[clamp(2.5rem,1.5458rem+4.0712vw,3.5rem)] md:size-[clamp(3.5rem,0.8333rem+5.5556vw,5rem)]"
+                role="tab"
+              >
+                3
+              </button>
+            </div>
+
+            <!-- Explanation -->
+            <div
+              class="flex flex-col items-center gap-4 xl:items-start xl:gap-6"
+            >
+              <!-- Rank and Name -->
+              <div class="flex flex-col items-center gap-4 xl:items-start">
+                <span class="text-preset-4 text-white/50 uppercase"
+                  >The terminology...</span
+                >
+                <h2
+                  data-tech-name
+                  class="fade show text-preset-3 text-white uppercase"
+                ></h2>
+              </div>
+
+              <!-- Description -->
+              <p data-tech-desc class="fade show"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

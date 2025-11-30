@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+
+    <link
+      rel="preload"
+      href="./assets/destination/background-destination-tablet.jpg"
+      as="image"
+      media="(min-width: 48rem)"
+    />
+    <link
+      rel="preload"
+      href="./assets/destination/background-destination-desktop.jpg"
+      as="image"
+      media="(min-width: 75rem)"
+    />
+
+    <title>Frontend Mentor | Space tourism website</title>
+    <link href="./output.css" rel="stylesheet" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body
+    data-page="dest"
+    class="bg-[url('./assets/destination/background-destination-mobile')] md:bg-[url('./assets/destination/background-destination-tablet.jpg')] xl:bg-[url('./assets/destination/background-destination-desktop.jpg')]"
+  >
+    <header id="header" class="p-6 md:p-0">
+      <nav
+        aria-label="Main navigation"
+        class="flex items-center justify-between xl:mt-10"
+      >
+        <div class="logo flex-1 md:ps-10 xl:ps-16 flex items-center gap-16">
+          <a href="./index.html"
+            ><img src="./assets/shared/logo.svg" alt="space tourism logo"
+          /></a>
+          <div class="w-full h-[1px] bg-white/25 -me-16 hidden xl:block"></div>
+        </div>
+
+        <button
+          id="menu-btn"
+          class="absolute z-50 right-6 md:hidden"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+          type="button"
+        >
+          <img
+            id="hamburger"
+            src="./assets/shared/icon-hamburger.svg"
+            alt="open menu"
+          />
+        </button>
+
+        <div
+          id="nav-menu"
+          class="flex-1 absolute right-0 top-0 pt-[133px] w-[254px] min-h-dvh md:static md:w-fit md:min-h-min md:pt-0 ps-8 md:px-[clamp(2.5rem,-0.1667rem+5.5556vw,4rem)] bg-blue-900/15 backdrop-blur-[80px] md:bg-white/5 transform translate-x-full transition-transform duration-300 ease-in-out md:translate-x-0"
+        >
+          <ul
+            class="flex flex-col gap-8 md:flex-row md:items-center md:justify-end md:gap-12"
+          >
+            <li>
+              <a href="./index.html" class="nav-link"><span>00</span>Home</a>
+            </li>
+            <li>
+              <a
+                href="./destination-moon.html"
+                class="nav-link"
+                aria-current="page"
+                ><span>01</span>Destination</a
+              >
+            </li>
+            <li>
+              <a href="./crew-commander.html" class="nav-link"
+                ><span>02</span>Crew</a
+              >
+            </li>
+            <li>
+              <a href="./technology-vehicle.html" class="nav-link"
+                ><span>03</span>Technology</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main
+      class="p-6 md:p-10 xl:px-0 xl:py-12 xl:max-w-[1110px] mx-auto h-[calc(100dvh-96px)] xl:h-[calc(100dvh-106px)]"
+    >
+      <article class="flex flex-col gap-6 xl:h-full">
+        <h1
+          class="text-preset-6 md:text-preset-5 text-white flex gap-6 uppercase"
+        >
+          <span
+            class="text-white/25 font-barlow-condensed font-bold text-[clamp(1rem,0.7615rem+1.0178vw,1.25rem)] md:text-[clamp(1.25rem,0.3611rem+1.8519vw,1.75rem)]"
+            >01</span
+          >Pick your destination
+        </h1>
+        <div
+          class="flex flex-col gap-8 items-center text-center xl:flex-row xl:my-auto"
+        >
+          <picture class="flex-1">
+            <source data-dest-webp type="image/webp" />
+            <img
+              data-dest-img
+              class="fade show max-w-[clamp(9.375rem,0.4294rem+38.1679vw,18.75rem)] md:max-w-[clamp(18.75rem,-1.25rem+41.6667vw,30rem)]"
+              alt=""
+            />
+          </picture>
+          <div
+            class="flex-1 flex flex-col items-center gap-6 xl:items-start md:max-w-[514px] xl:max-w-[445px] mx-auto"
+          >
+            <div class="flex gap-8">
+              <button data-dest-btn class="dest-btn">Moon</button>
+              <button data-dest-btn class="dest-btn">Mars</button>
+              <button data-dest-btn class="dest-btn">Europa</button>
+              <button data-dest-btn class="dest-btn">Titan</button>
+            </div>
+
+            <div
+              class="flex flex-col items-center gap-4 text-center xl:items-start xl:text-start"
+            >
+              <h2
+                data-dest-name
+                class="fade show text-preset-2 text-white uppercase"
+              ></h2>
+              <p data-dest-desc class="fade show"></p>
+            </div>
+
+            <div class="h-[1px] w-full bg-white/25"></div>
+            <div
+              class="w-full flex flex-col items-center justify-evenly gap-6 md:flex-row xl:items-start xl:justify-start"
+            >
+              <div
+                class="flex-1 flex flex-col items-center gap-3 xl:items-start"
+              >
+                <span class="text-blue-300 text-preset-7 uppercase">
+                  Avg. distance
+                </span>
+                <span
+                  data-dest-distance
+                  class="fade show text-white text-[1.75rem] font-bellafair uppercase"
+                >
+                </span>
+              </div>
+              <div
+                class="flex-1 flex flex-col items-center gap-3 xl:items-start"
+              >
+                <span class="text-blue-300 text-preset-7 uppercase">
+                  Est. travel time
+                </span>
+                <span
+                  data-dest-time
+                  class="fade show text-white text-[1.75rem] font-bellafair uppercase"
+                >
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

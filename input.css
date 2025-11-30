@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow&family=Barlow+Condensed:wght@400;700&family=Bellefair&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* focus visible for keyboard users */
+a:focus-visible,
+:is(.btn, .nav-link):focus-visible {
+  outline: 3px solid var(--blue-300);
+  outline-offset: 3px;
+}
+
+/* prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-blue-900 min-h-dvh bg-cover bg-no-repeat bg-center xl:overflow-clip;
+  }
+  /* :where(main, article) {
+    @apply min-h-dvh;
+  } */
+  p {
+    @apply text-preset-9 text-blue-300 text-center xl:text-start;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply text-preset-8 uppercase text-white md:h-24 flex items-center gap-3 relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0; /* default for mobile */
+    height: 100%;
+    width: 3px;
+    background-color: white;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+
+  .nav-link:hover::after {
+    opacity: 0.5;
+  }
+  .nav-link[aria-current="page"]::after {
+    opacity: 1;
+  }
+
+  @media (min-width: 48rem) {
+    .nav-link::after {
+      bottom: 0;
+      right: auto;
+      left: 0;
+      height: 3px;
+      width: 0;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+      opacity: 0.5;
+    }
+    .nav-link[aria-current="page"]::after {
+      width: 100%;
+      opacity: 1;
+    }
+  }
+
+  .nav-link span {
+    @apply text-preset-8b;
+  }
+
+  .fade {
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+  }
+  .fade.show {
+    opacity: 1;
+  }
+
+  .dest-btn {
+    @apply text-blue-300 uppercase text-preset-8 border-b-[3px] border-b-transparent hover:border-b-white/50 pb-4 transition-all duration-300 ease-in-out;
+  }
+
+  .dest-btn[aria-current="true"] {
+    @apply text-white border-b-white;
+  }
+
+  .crew-btn {
+    @apply rounded-full border-none bg-white/15 hover:bg-white/50 active:bg-white;
+  }
+  .crew-btn[aria-selected="true"] {
+    @apply bg-white;
+  }
+
+  .tech-btn {
+    @apply text-white text-preset-4 flex items-center justify-center rounded-full border-[1px] border-white/25 
+    hover:border-white active:bg-white active:border-white active:text-blue-900 
+    transition-all duration-300 ease-in-out;
+  }
+  .tech-btn[aria-current="true"] {
+    @apply bg-white border-white text-blue-900;
+  }
+}
